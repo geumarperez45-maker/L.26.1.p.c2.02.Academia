@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Academia - Inscripción</title>
+</head>
+<body>
+    <div class="container">
+        <h2>Inscripción Academia</h2>
+        <input id="nombre" type="text" placeholder="Nombre"> <br><br>
+        <input id="apellido" type="text" placeholder="Apellido"><br><br>
+        <input id="cedula" type="number" placeholder="Cédula"><br><br>
+        <select id="sexo">
+            <option value="M">Masculino</option>
+            <option value="F">Femenino</option>
+        </select><br><br>
+        <input id="fecha" type="date"><br><br>
+        <select id="curso">
+            <option value="ingles">Inglés ($20)</option>
+            <option value="computacion">Computación ($25)</option>
+            <option value="ia">I.A. ($30)</option>
+        </select><br><br>
+        <button id="aceptar">Procesar Inscripción</button>
+
+        <div class="reporte">
+            <h3>Reporte en Pantalla</h3>
+            <p>Total Inscritos: <span id="outTotal">0</span></p>
+            <p>% Menores: <span id="outMenores">0.00</span>%</p>
+            <p>% Tercera Edad: <span id="outMayores">0.00</span>%</p>
+            <p>Total Ingresos: $<span id="outIngresos">0.00</span></p>
+        </div>
+    </div>
+    <script type="module" src="./dist/app.js"></script>
+</body>
+</html>
