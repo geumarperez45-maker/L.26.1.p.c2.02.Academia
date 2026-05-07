@@ -1,84 +1,55 @@
 export class Cl_mAcademia {
-    constructor(inscritos = []) {
-        this.inscritos = inscritos;
+    constructor() {
+        this.cntInscritos = 0;
+        this.acmIngreso = 0;
+        this.totalPersonas = 0;
+        this.porcentajeMenores = 0;
+        this.porcentajeMayores = 0;
+        // Contadores de personas inscritas por curso
+        this.totalIngles = 0;
+        this.totalComputacion = 0;
+        this.totalIA = 0;
     }
     agregarInscrito(inscrito) {
-        this.inscritos.push(inscrito);
+        this.cntInscritos++;
+        this.acmIngreso += inscrito.total;
+        this.totalPersonas++;
+        const edad = inscrito.calcularEdad();
+        if (edad < 18)
+            this.porcentajeMenores++;
+        else if (edad >= 18 && edad < 60)
+            this.porcentajeAdultos++;
+        else
+            this.porcentajeMayores++;
+        // Contar personas inscritas por curso
+        const curso = inscrito._tipoCurso.toLowerCase();
+        if (curso === "ingles") {
+            this.totalIngles++;
+        }
+        else if (curso === "computacion") {
+            this.totalComputacion++;
+        }
+        else if (curso === "ia") {
+            this.totalIA++;
+        }
     }
-    get cantidadInscritos() {
-        return this.inscritos.length;
+    // metodo para obtener el porcentaje de inscritos por curso
+    get porcentajePorCurso() {
+        const ingles = this.totalPersonas > 0 ? (this.totalIngles / this.totalPersonas) * 100 : 0;
+        const computacion = this.totalPersonas > 0 ? (this.totalComputacion / this.totalPersonas) * 100 : 0;
+        const ia = this.totalPersonas > 0 ? (this.totalIA / this.totalPersonas) * 100 : 0;
+        return { "computacion": computacion, "ingles": ingles, "ia": ia };
     }
     get totalIngresos() {
-        return this.inscritos.reduce((acc, i) => acc + i.total, 0);
+        return this.acmIngreso;
     }
-    get porcentajeMenores() {
-        const total = this.inscritos.length;
-        if (total === 0)
-            return 0;
-        const menores = this.inscritos.filter(i => i.calcularEdad() <= 18).length;
-        return (menores / this.inscritos.length) * 100;
+    get totalInscritos() {
+        return this.cntInscritos;
     }
-    get porcentajeAdultos() {
-        const total = this.inscritos.length;
-        if (total === 0)
-            return 0;
-        const adultos = this.inscritos.filter(i => {
-            const edad = i.calcularEdad();
-            const tipoSexo = i._sexo.toLowerCase();
-            if ((tipoSexo === "f" || tipoSexo === "femenino") && edad > 18 && edad < 50)
-                return true;
-            if ((tipoSexo === "m" || tipoSexo === "masculino") && edad > 18 && edad < 60)
-                return true;
-            return false;
-        }).length;
-        return (adultos / total) * 100;
+    get porcentajeMenoresTotal() {
+        return this.totalPersonas > 0 ? (this.porcentajeMenores / this.totalPersonas) * 100 : 0;
     }
-    get porcentajeMayores() {
-        const total = this.inscritos.length;
-        if (total === 0)
-            return 0;
-        const mayores = this.inscritos.filter(i => {
-            const edad = i.calcularEdad();
-            const sexo = i._sexo.toLowerCase();
-            if ((sexo === "f" || sexo === "femenino") && edad >= 50)
-                return true;
-            if ((sexo === "m" || sexo === "masculino") && edad >= 60)
-                return true;
-            return false;
-        }).length;
-        return (mayores / total) * 100;
-    }
-    porcentajePorCurso(tipo) {
-        const total = this.inscritos.length;
-        if (total === 0)
-            return 0;
-        const cantidad = this.inscritos.filter(i => i._tipoCurso.toLowerCase() === tipo.toLowerCase()).length;
-        return (cantidad / total) * 100;
-    }
-    obtenerConteoEdades() {
-        let menores = 0, adultos = 0, tercera = 0;
-        this.inscritos.forEach(i => {
-            const edad = i.calcularEdad();
-            const sexo = i._sexo.toLowerCase();
-            if (edad < 18)
-                menores++;
-            else if ((sexo === "f" && edad >= 50) || (sexo === "m" && edad >= 60))
-                tercera++;
-            else
-                adultos++;
-        });
-        return { menores, adultos, tercera };
-    }
-    obtenerConteoCursos() {
-        let ingles = 0, comp = 0, ia = 0;
-        this.inscritos.forEach(i => {
-            if (i._tipoCurso === "ingles")
-                ingles++;
-            else if (i._tipoCurso === "computacion")
-                comp++;
-            else if (i._tipoCurso === "ia")
-                ia++;
-        });
-        return { ingles, comp, ia };
+    get porcentajeMayoresTotal() {
+        return this.totalPersonas > 0 ? (this.porcentajeMayores / this.totalPersonas) * 100 : 0;
     }
 }

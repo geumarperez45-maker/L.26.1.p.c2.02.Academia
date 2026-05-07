@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Academia - Inscripción</title>
+  <style>
+    body {
+      font-family: Arial;
+      background: #f4f4f4;
+      padding: 20px;
+    }
+
+    .container {
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      width: 300px;
+      margin: auto;
+      box-shadow: 0px 0px 10px rgba(0,0,0,0.2);
+    }
+
+    input, select, button {
+      width: 100%;
+      margin: 8px 0;
+      padding: 8px;
+    }
+
+    button {
+      background: #007BFF;
+      color: white;
+      border: none;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #0056b3;
+    }
+
+    h2 {
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <h2>Inscripción Academia</h2>
+
+  <input id="nombre" type="text" placeholder="Nombre">
+  <input id="apellido" type="text" placeholder="Apellido">
+  <input id="cedula" type="number" placeholder="Cédula">
+
+  <select id="sexo">
+    <option value="">Seleccione sexo</option>
+    <option value="M">Masculino</option>
+    <option value="F">Femenino</option>
+  </select>
+
+  <input id="fecha" type="date">
+
+  <select id="curso">
+    <option value="">Seleccione curso</option>
+    <option value="ingles">Inglés ($20)</option>
+    <option value="computacion">Computación ($25)</option>
+    <option value="ia">I.A. ($30)</option>
+  </select>
+
+  <button id="aceptar">Procesar</button>
+</div>
+
+<!-- IMPORTANTE: Aquí enlazas tu JS compilado -->
+<script src="./app.js"></script>
+
+</body>
+</html>

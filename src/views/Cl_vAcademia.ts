@@ -27,6 +27,7 @@ export class Cl_vAcademia implements I_vAcademia {
         document.getElementById("outTotal")!.innerText = datos.total;
         document.getElementById("outMenores")!.innerText = datos.pMenores;
         document.getElementById("outMayores")!.innerText = datos.pMayores;
+        document.getElementById("outPorcentajeCurso")!.innerText = JSON.stringify(datos.porcentajePorCurso);
         document.getElementById("outIngresos")!.innerText = datos.ingresos;
     }
 
